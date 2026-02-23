@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #2e59d9;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .gradeA { color: green; }
+        .gradeB { color: blue; }
+        .gradeC { color: orange; }
+        .gradeD { color: brown; }
+        .gradeF { color: red; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Result Calculator</h2>
+
+    <input type="number" id="sub1" placeholder="Subject 1 Marks">
+    <input type="number" id="sub2" placeholder="Subject 2 Marks">
+    <input type="number" id="sub3" placeholder="Subject 3 Marks">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateResult() {
+
+    let m1 = Number(document.getElementById("sub1").value);
+    let m2 = Number(document.getElementById("sub2").value);
+    let m3 = Number(document.getElementById("sub3").value);
+
+    let total = m1 + m2 + m3;
+    let percentage = (total / 300) * 100;
+
+    let grade;
+    let gradeClass;
+
+    if (percentage >= 80) {
+        grade = "A";
+        gradeClass = "gradeA";
+    } 
+    else if (percentage >= 70) {
+        grade = "B";
+        gradeClass = "gradeB";
+    } 
+    else if (percentage >= 60) {
+        grade = "C";
+        gradeClass = "gradeC";
+    } 
+    else if (percentage >= 50) {
+        grade = "D";
+        gradeClass = "gradeD";
+    } 
+    else {
+        grade = "F";
+        gradeClass = "gradeF";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Total: " + total + "<br>" +
+        "Percentage: " + percentage.toFixed(2) + "%<br>" +
+        "Grade: <span class='" + gradeClass + "'>" + grade + "</span>";
+}
+</script>
+
+</body>
+</html>

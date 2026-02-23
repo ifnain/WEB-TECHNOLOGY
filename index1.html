@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple ATM System</title>
+</head>
+<body>
+
+<h2>ATM System</h2>
+
+<p>Current Balance: $<span id="balance">1000</span></p>
+
+<label>Enter Withdrawal Amount: </label>
+<input type="number" id="withdrawAmount">
+<button onclick="withdraw()">Withdraw</button>
+
+<p id="message"></p>
+
+<script>
+    // Initial balance
+    let balance = 1000;
+
+    function withdraw() {
+        // Get withdrawal amount
+        let amount = Number(document.getElementById("withdrawAmount").value);
+
+        // Check if amount is greater than balance
+        if (amount > balance) {
+            document.getElementById("message").innerHTML = "Insufficient balance!";
+        } 
+        else if (amount <= 0) {
+            document.getElementById("message").innerHTML = "Enter a valid amount!";
+        }
+        else {
+            // Deduct amount
+            balance = balance - amount;
+
+            // Update displayed balance
+            document.getElementById("balance").innerHTML = balance;
+
+            document.getElementById("message").innerHTML = 
+                "Withdrawal successful! Updated Balance: $" + balance;
+        }
+    }
+</script>
+
+</body>
+</html>

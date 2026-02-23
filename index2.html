@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loop Customization</title>
+</head>
+<body>
+
+<h2>Loop Customization Tasks</h2>
+
+<h3>1. Numbers from 1–20</h3>
+<p id="task1"></p>
+
+<h3>2. Even Numbers (1–20)</h3>
+<p id="task2"></p>
+
+<h3>3. Reverse Order (10–1)</h3>
+<p id="task3"></p>
+
+<script>
+    // Task 1: Print numbers from 1–20
+    let output1 = "";
+    for (let i = 1; i <= 20; i++) {
+        output1 += i + " ";
+    }
+    document.getElementById("task1").innerHTML = output1;
+
+
+    // Task 2: Print even numbers from 1–20
+    let output2 = "";
+    for (let i = 2; i <= 20; i += 2) {
+        output2 += i + " ";
+    }
+    document.getElementById("task2").innerHTML = output2;
+
+
+    // Task 3: Print numbers in reverse (10–1)
+    let output3 = "";
+    for (let i = 10; i >= 1; i--) {
+        output3 += i + " ";
+    }
+    document.getElementById("task3").innerHTML = output3;
+</script>
+
+</body>
+</html>
